@@ -1,0 +1,49 @@
+<div class="seccion-box">
+  <h2>Gestión de Grupos y Horarios</h2>
+
+  <div class="formulario">
+    <h3>Crear Nuevo Grupo</h3>
+    
+    <label>Nombre del Grupo / Salón:</label><br>
+    <input type="text" [(ngModel)]="nuevoGrupo.nombre" placeholder="Ej: 3-B Vespertino"><br><br>
+
+    <label>Materia:</label><br>
+    <select [(ngModel)]="nuevoGrupo.materiaSeleccionada" class="input-select">
+      <option value="" disabled selected>-- Selecciona Materia --</option>
+      <option *ngFor="let materia of listaMaterias" [value]="materia.nombre">
+        {{ materia.nombre }}
+      </option>
+    </select>
+    <br><br>
+
+    <label>Maestro Encargado:</label><br>
+    <select [(ngModel)]="nuevoGrupo.maestroSeleccionado" class="input-select">
+      <option value="" disabled selected>-- Selecciona Maestro --</option>
+      <option *ngFor="let profe of listaMaestros" [value]="profe.nombre">
+        {{ profe.nombre }}
+      </option>
+    </select>
+    <br><br>
+
+    <button (click)="crearGrupo()">Crear Grupo</button>
+  </div>
+
+  <hr>
+
+  <h3>Grupos Activos</h3>
+  <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #e1bee7;"> <th>Grupo</th>
+        <th>Materia</th>
+        <th>Maestro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let grupo of listaGrupos">
+        <td><b>{{ grupo.nombre }}</b></td>
+        <td>{{ grupo.materiaSeleccionada }}</td>
+        <td>{{ grupo.maestroSeleccionado }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

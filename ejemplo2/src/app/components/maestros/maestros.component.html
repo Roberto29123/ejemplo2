@@ -1,0 +1,35 @@
+<div class="seccion-box">
+  <h2>Gestión de Maestros</h2>
+
+  <div class="formulario">
+    <label>Clave de Empleado:</label><br>
+    <input type="text" [(ngModel)]="nuevoMaestro.clave" placeholder="Ej: M-2024"><br><br>
+
+    <label>Nombre Completo:</label><br>
+    <input type="text" [(ngModel)]="nuevoMaestro.nombre" placeholder="Nombre del maestro"><br><br>
+
+    <label>Correo Electrónico:</label><br>
+    <input type="email" [(ngModel)]="nuevoMaestro.correo" placeholder="correo@ejemplo.com"><br><br>
+
+    <button (click)="agregarMaestro()">Registrar Maestro</button>
+  </div>
+
+  <hr>
+
+  <h3>Plantilla Docente</h3>
+  <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #fff3e0;"> <th>Clave</th>
+        <th>Nombre</th>
+        <th>Contacto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let profe of listaMaestros">
+        <td>{{ profe.clave }}</td>
+        <td>{{ profe.nombre }}</td>
+        <td>{{ profe.correo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
